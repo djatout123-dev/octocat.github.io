@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاتحادية الجزائرية لرفع الأثقال - Algerian Weightlifting Federation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+        
+        .font-arabic { font-family: 'Tajawal', sans-serif; }
+        .font-english { font-family: 'Roboto', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(0, 100, 0, 0.9) 0%, rgba(34, 139, 34, 0.9) 100%),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230072CE" width="400" height="600"/><rect fill="%23FFFFFF" x="400" width="400" height="600"/><rect fill="%23D21034" x="800" width="400" height="600"/><path fill="%23D21034" d="M200,300 L250,150 L300,300 L150,225 L350,225 Z" transform="translate(200, 150)"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .body-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230072CE" width="400" height="600"/><rect fill="%23FFFFFF" x="400" width="400" height="600"/><rect fill="%23D21034" x="800" width="400" height="600"/><path fill="%23D21034" d="M200,300 L250,150 L300,300 L150,225 L350,225 Z" transform="translate(200, 150)"/></svg>');
+            background-size: 200px;
+            background-repeat: repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .news-item {
+            border-left: 4px solid #006400;
+        }
+        
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn:hover {
+            background-color: #006400;
+            color: white;
+        }
+        
+        .active-lang {
+            background-color: #006400;
+            color: white;
+        }
+        
+        .gallery-img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="body-bg font-arabic">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <img src="https://scontent.falg5-1.fna.fbcdn.net/v/t39.30808-6/479816827_122202420692127970_1659384287524401649_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE2rTHQnte1gldmcNiJcEUx1z9uD5fl_YHXP24Pl-X9gWz4dS7PlLvaeKooz-BG-OML9cq2oNqUf-ciBt4yLKRE&_nc_ohc=g9eRSUCGZoEQ7kNvwHSpaBZ&_nc_oc=AdlcSQGUHM1CSDF0x6e9pHu6e4NCqmf7aMyDEoBYwc4CKcW1vNdW0gBXIa6uyx7yhvc&_nc_zt=23&_nc_ht=scontent.falg5-1.fna&_nc_gid=6fs3x2_v8PVyTvRuI07BTA&oh=00_Afb786j_6YUTlY05P14aXMGPl6-mBCi5TVnucL_sKcGMKA&oe=68D370CB" alt="Federation Logo" class="logo-img rounded-lg">
+                    <div>
+                        <h1 class="text-2xl font-bold text-green-800" id="main-title">الاتحادية الجزائرية لرفع الأثقال</h1>
+                        <p class="text-sm text-gray-600" id="main-subtitle">Algerian Weightlifting Federation</p>
+                    </div>
+                </div>
+                
+                <!-- Language Switcher -->
+                <div class="flex space-x-2">
+                    <button onclick="switchLanguage('ar')" class="lang-btn active-lang px-4 py-2 rounded-lg border-2 border-green-600 text-sm font-medium" id="ar-btn">العربية</button>
+                    <button onclick="switchLanguage('en')" class="lang-btn px-4 py-2 rounded-lg border-2 border-green-600 text-sm font-medium" id="en-btn">English</button>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="py-4 border-t">
+                <ul class="flex flex-wrap justify-center space-x-6 space-x-reverse" id="nav-menu">
+                    <li><a href="#" onclick="showSection('home')" class="nav-link text-green-700 hover:text-green-900 font-medium transition" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#" onclick="showSection('gallery')" class="nav-link text-gray-600 hover:text-green-700 font-medium transition" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a></li>
+                    <li><a href="#" onclick="showSection('structure')" class="nav-link text-gray-600 hover:text-green-700 font-medium transition" data-ar="هيكل الاتحادية" data-en="Structure">هيكل الاتحادية</a></li>
+                    <li><a href="#" onclick="showSection('contact')" class="nav-link text-gray-600 hover:text-green-700 font-medium transition" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                    <li><a href="#" onclick="showSection('magazines')" class="nav-link text-gray-600 hover:text-green-700 font-medium transition" data-ar="المجلات" data-en="Magazines">المجلات</a></li>
+                    <li><a href="#" onclick="showSection('competitions')" class="nav-link text-gray-600 hover:text-green-700 font-medium transition" data-ar="المنافسات" data-en="Competitions">المنافسات</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="home-section" class="fade-in">
+            <!-- Hero Section -->
+            <div class="hero-bg text-white rounded-lg p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold mb-4" data-ar="مرحباً بكم في الاتحادية الجزائرية لرفع الأثقال" data-en="Welcome to Algerian Weightlifting Federation">مرحباً بكم في الاتحادية الجزائرية لرفع الأثقال</h2>
+                <p class="text-xl" data-ar="الرياضة.. القوة.. الإنجاز" data-en="Sport.. Strength.. Achievement">الرياضة.. القوة.. الإنجاز</p>
+            </div>
+
+            <!-- Latest News -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-green-800 mb-6" data-ar="آخر الأخبار" data-en="Latest News">آخر الأخبار</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news1/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="برنامج التحضير لبطولة العالم للشباب 2025" data-en="Preparation Program for 2025 Youth World Championship">برنامج التحضير لبطولة العالم للشباب 2025</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="انطلق البرنامج التحضيري المكثف تحت إشراف المدير الفني الوطني" data-en="The intensive preparation program has started under the supervision of the National Technical Director">انطلق البرنامج التحضيري المكثف تحت إشراف المدير الفني الوطني</p>
+                        <span class="text-xs text-gray-500" data-ar="20 ديسمبر 2024" data-en="December 20, 2024">20 ديسمبر 2024</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news2/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="تتويج رافعي الأثقال الجزائريين في البطولة العربية" data-en="Algerian Weightlifters Crowned in Arab Championship">تتويج رافعي الأثقال الجزائريين في البطولة العربية</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="حقق المنتخب 6 ميداليات ذهبية في البطولة العربية" data-en="The national team won 6 gold medals in the Arab Championship">حقق المنتخب 6 ميداليات ذهبية في البطولة العربية</p>
+                        <span class="text-xs text-gray-500" data-ar="18 ديسمبر 2024" data-en="December 18, 2024">18 ديسمبر 2024</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news3/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="ورشة تكوينية للمدربين" data-en="Training Workshop for Coaches">ورشة تكوينية للمدربين</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="تنظم الاتحادية ورشة تكوينية للمدربين على أحدث التقنيات" data-en="The federation organizes a training workshop for coaches on the latest techniques">تنظم الاتحادية ورشة تكوينية للمدربين على أحدث التقنيات</p>
+                        <span class="text-xs text-gray-500" data-ar="15 ديسمبر 2024" data-en="December 15, 2024">15 ديسمبر 2024</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news4/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="زيارة وفد الاتحاد الدولي" data-en="Visit of the International Federation Delegation">زيارة وفد الاتحاد الدولي</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="استقبل رئيس الاتحادية وفد الاتحاد الدولي لرفع الأثقال" data-en="The federation president received the International Weightlifting Federation delegation">استقبل رئيس الاتحادية وفد الاتحاد الدولي لرفع الأثقال</p>
+                        <span class="text-xs text-gray-500" data-ar="12 ديسمبر 2024" data-en="December 12, 2024">12 ديسمبر 2024</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news5/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="انطلاق الموسم الرياضي الجديد" data-en="Start of the New Sports Season">انطلاق الموسم الرياضي الجديد</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="أعلنت الاتحادية عن انطلاق الموسم الرياضي 2024-2025" data-en="The federation announced the start of the 2024-2025 sports season">أعلنت الاتحادية عن انطلاق الموسم الرياضي 2024-2025</p>
+                        <span class="text-xs text-gray-500" data-ar="10 ديسمبر 2024" data-en="December 10, 2024">10 ديسمبر 2024</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover news-item">
+                        <img src="https://picsum.photos/seed/news6/400/250" alt="News" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h4 class="text-lg font-bold text-gray-800 mb-2" data-ar="توقيع اتفاقية شراكة" data-en="Partnership Agreement Signing">توقيع اتفاقية شراكة</h4>
+                        <p class="text-gray-600 text-sm mb-3" data-ar="وقعت الاتحادية اتفاقية شراكة مع وزارة الشباب والرياضة" data-en="The federation signed a partnership agreement with the Ministry of Youth and Sports">وقعت الاتحادية اتفاقية شراكة مع وزارة الشباب والرياضة</p>
+                        <span class="text-xs text-gray-500" data-ar="8 ديسمبر 2024" data-en="December 8, 2024">8 ديسمبر 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div>
+                <h3 class="text-2xl font-bold text-green-800 mb-6" data-ar="الفعاليات القادمة" data-en="Upcoming Events">الفعاليات القادمة</h3>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="font-bold text-gray-800" data-ar="البطولة الوطنية وهران 2025" data-en="National Championship Oran 2025">البطولة الوطنية وهران 2025</h4>
+                                <p class="text-sm text-gray-600" data-ar="يناير 2025" data-en="January 2025">يناير 2025</p>
+                            </div>
+                            <i class="fas fa-calendar-alt text-green-600 text-2xl"></i>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="font-bold text-gray-800" data-ar="بطولة أفريقيا جزر موريس 2025" data-en="African Championship Mauritius 2025">بطولة أفريقيا جزر موريس 2025</h4>
+                                <p class="text-sm text-gray-600" data-ar="مارس 2025" data-en="March 2025">مارس 2025</p>
+                            </div>
+                            <i class="fas fa-trophy text-green-600 text-2xl"></i>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="font-bold text-gray-800" data-ar="بطولة البحر المتوسط القاهرة 2025" data-en="Mediterranean Championship Cairo 2025">بطولة البحر المتوسط القاهرة 2025</h4>
+                                <p class="text-sm text-gray-600" data-en="May 2025" data-ar="مايو 2025">مايو 2025</p>
+                            </div>
+                            <i class="fas fa-medal text-green-600 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery-section" class="fade-in hidden">
+            <h2 class="text-3xl font-bold text-green-800 mb-8" data-ar="معرض الصور" data-en="Photo Gallery">معرض الصور</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery1/800/600')">
+                    <img src="https://picsum.photos/seed/gallery1/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery2/800/600')">
+                    <img src="https://picsum.photos/seed/gallery2/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery3/800/600')">
+                    <img src="https://picsum.photos/seed/gallery3/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery4/800/600')">
+                    <img src="https://picsum.photos/seed/gallery4/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery5/800/600')">
+                    <img src="https://picsum.photos/seed/gallery5/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery6/800/600')">
+                    <img src="https://picsum.photos/seed/gallery6/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery7/800/600')">
+                    <img src="https://picsum.photos/seed/gallery7/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="relative overflow-hidden rounded-lg shadow-md gallery-img cursor-pointer" onclick="openImageModal('https://picsum.photos/seed/gallery8/800/600')">
+                    <img src="https://picsum.photos/seed/gallery8/400/300" alt="Gallery" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structure Section -->
+        <section id="structure-section" class="fade-in hidden">
+            <h2 class="text-3xl font-bold text-green-800 mb-8" data-ar="هيكل الاتحادية" data-en="Federation Structure">هيكل الاتحادية</h2>
+            
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="text-center">
+                        <img src="https://scontent.falg5-1.fna.fbcdn.net/v/t39.30808-6/479816827_122202420692127970_1659384287524401649_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE2rTHQnte1gldmcNiJcEUx1z9uD5fl_YHXP24Pl-X9gWz4dS7PlLvaeKooz-BG-OML9cq2oNqUf-ciBt4yLKRE&_nc_ohc=g9eRSUCGZoEQ7kNvwHSpaBZ&_nc_oc=AdlcSQGUHM1CSDF0x6e9pHu6e4NCqmf7aMyDEoBYwc4CKcW1vNdW0gBXIa6uyx7yhvc&_nc_zt=23&_nc_ht=scontent.falg5-1.fna&_nc_gid=6fs3x2_v8PVyTvRuI07BTA&oh=00_Afb786j_6YUTlY05P14aXMGPl6-mBCi5TVnucL_sKcGMKA&oe=68D370CB" alt="President" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-ar="رئيس الاتحادية" data-en="Federation President">رئيس الاتحادية</h3>
+                        <p class="text-lg text-green-600 font-medium">كمال سعيدي</p>
+                        <p class="text-lg text-green-600 font-medium">Kamal Saïdi</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4" data-ar="أعضاء المكتب التنفيذي" data-en="Executive Bureau Members">أعضاء المكتب التنفيذي</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-user-circle text-green-600 text-xl"></i>
+                                <div>
+                                    <p class="font-medium" data-ar="المدير الفني الوطني" data-en="National Technical Director">المدير الفني الوطني</p>
+                                    <p class="text-gray-600">محمد بوعباش / Mohamed Bouabache</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-user-circle text-green-600 text-xl"></i>
+                                <div>
+                                    <p class="font-medium" data-ar="مدير التنظيم" data-en="Organization Director">مدير التنظيم</p>
+                                    <p class="text-gray-600">سفيان / Sofiane</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-user-circle text-green-600 text-xl"></i>
+                                <div>
+                                    <p class="font-medium" data-ar="مدير الإعلام" data-en="Media Director">مدير الإعلام</p>
+                                    <p class="text-gray-600">جاطوط إبراهيم / Jatout Ibrahim</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center space-x-3 space-x-reverse">
+                                <i class="fas fa-user-circle text-green-600 text-xl"></i>
+                                <div>
+                                    <p class="font-medium" data-ar="مدير التكوين" data-en="Training Director">مدير التكوين</p>
+                                    <p class="text-gray-600" data-ar="قيد التعيين" data-en="To be appointed">قيد التعيين</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="fade-in hidden">
+            <h2 class="text-3xl font-bold text-green-800 mb-8" data-ar="اتصل بنا" data-en="Contact Us">اتصل بنا</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6" data-ar="معلومات الاتصال" data-en="Contact Information">معلومات الاتصال</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fas fa-phone text-green-600 text-xl w-6"></i>
+                            <div>
+                                <p class="font-medium" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</p>
+                                <p class="text-gray-600">+21323258224</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fas fa-envelope text-green-600 text-xl w-6"></i>
+                            <div>
+                                <p class="font-medium" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</p>
+                                <p class="text-gray-600">secretariatgeneral.fah@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <i class="fab fa-facebook text-green-600 text-xl w-6"></i>
+                            <div>
+                                <p class="font-medium" data-ar="فيسبوك" data-en="Facebook">فيسبوك</p>
+                                <p class="text-gray-600">fb.com/algeriafah</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 space-x-reverse">
+                            <i class="fas fa-map-marker-alt text-green-600 text-xl w-6 mt-1"></i>
+                            <div>
+                                <p class="font-medium" data-ar="العنوان" data-en="Address">العنوان</p>
+                                <p class="text-gray-600" data-ar="المركب الأولمبي محمد بوضياف" data-en="Mohamed Boudiaf Olympic Complex">المركب الأولمبي محمد بوضياف</p>
+                                <p class="text-gray-600" data-ar="الجزائر العاصمة" data-en="Algiers">الجزائر العاصمة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6" data-ar="أرسل لنا رسالة" data-en="Send us a Message">أرسل لنا رسالة</h3>
+                    
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2" data-ar="الاسم" data-en="Name">الاسم</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                            <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2" data-ar="الموضوع" data-en="Subject">الموضوع</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2" data-ar="الرسالة" data-en="Message">الرسالة</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition">
+                            <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Magazines Section -->
+        <section id="magazines-section" class="fade-in hidden">
+            <h2 class="text-3xl font-bold text-green-800 mb-8" data-ar="تحميل المجلات" data-en="Download Magazines">تحميل المجلات</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <img src="https://picsum.photos/seed/mag1/400/500" alt="Magazine" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-ar="العدد الأول" data-en="Issue 1">العدد الأول</h3>
+                        <p class="text-gray-600 mb-4" data-ar="المجلة الرسمية الأولى للاتحادية" data-en="First official magazine of the federation">المجلة الرسمية الأولى للاتحادية</p>
+                        <button onclick="downloadMagazine('mag1')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                            <i class="fas fa-download ml-2"></i>
+                            <span data-ar="تحميل" data-en="Download">تحميل</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <img src="https://picsum.photos/seed/mag2/400/500" alt="Magazine" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-ar="عدد خاص" data-en="Special Issue">عدد خاص</h3>
+                        <p class="text-gray-600 mb-4" data-ar="تقرير خاص عن البطولات" data-en="Special report on championships">تقرير خاص عن البطولات</p>
+                        <button onclick="downloadMagazine('mag2')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                            <i class="fas fa-download ml-2"></i>
+                            <span data-ar="تحميل" data-en="Download">تحميل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitions Section -->
+        <section id="competitions-section" class="fade-in hidden">
+            <h2 class="text-3xl font-bold text-green-800 mb-8" data-ar="المنافسات" data-en="Competitions">المنافسات</h2>
+            
+            <!-- National Competitions -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-green-700 mb-6" data-ar="منافسات وطنية" data-en="National Competitions">منافسات وطنية</h3>
+                
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <div class="mb-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4" data-ar="البطولة الوطنية وهران 2025" data-en="National Championship Oran 2025">البطولة الوطنية وهران 2025</h4>
+                        <p class="text-gray-600 mb-4" data-ar="ستقام البطولة الوطنية في مدينة وهران خلال شهر يناير 2025" data-en="The national championship will be held in Oran during January 2025">ستقام البطولة الوطنية في مدينة وهران خلال شهر يناير 2025</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-bold text-gray-700 mb-3" data-ar="صور" data-en="Photos">صور</h5>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <img src="https://picsum.photos/seed/oran1/150/150" alt="Oran" class="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80 transition">
+                                    <img src="https://picsum.photos/seed/oran2/150/150" alt="Oran" class="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80 transition">
+                                    <img src="https://picsum.photos/seed/oran3/150/150" alt="Oran" class="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80 transition">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-bold text-gray-700 mb-3" data-ar="فيديوهات" data-en="Videos">فيديوهات</h5>
+                                <div class="space-y-2">
+                                    <div class="flex items-center space-x-3 space-x-reverse cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+                                        <i class="fas fa-play-circle text-green-600 text-2xl"></i>
+                                        <span class="text-gray-700" data-ar="ملخص التدريبات" data-en="Training Summary">ملخص التدريبات</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 space-x-reverse cursor-pointer hover:bg-gray-50 p-2 rounded transition">
+                                        <i class="fas fa-play-circle text-green-600 text-2xl"></i>
+                                        <span class="text-gray-700" data-ar="مقابلات اللاعبين" data-en="Player Interviews">مقابلات اللاعبين</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- International Competitions -->
+            <div>
+                <h3 class="text-2xl font-bold text-green-700 mb-6" data-ar="منافسات دولية" data-en="International Competitions">منافسات دولية</h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2" data-ar="كأس قطر 2024" data-en="Qatar Cup 2024">كأس قطر 2024</h4>
+                        <p class="text-gray-600 mb-3" data-ar="حقق المنتخب الجزائري المركز الأول" data-en="The Algerian team achieved first place">حقق المنتخب الجزائري المركز الأول</p>
+                        <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium" data-ar="مكتمل" data-en="Completed">مكتمل</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2" data-ar="بطولة أفريقيا 2025 جزر موريس" data-en="African Championship 2025 Mauritius">بطولة أفريقيا 2025 جزر موريس</h4>
+                        <p class="text-gray-600 mb-3" data-ar="ستقام في مارس 2025" data-en="Will be held in March 2025">ستقام في مارس 2025</p>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium" data-ar="قادم" data-en="Upcoming">قادم</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2" data-ar="بطولة أفريقيا للشباب 2025 أكرا" data-en="African Youth Championship 2025 Accra">بطولة أفريقيا للشباب 2025 أكرا</h4>
+                        <p class="text-gray-600 mb-3" data-ar="ستقام في أكرا، غانا" data-en="Will be held in Accra, Ghana">ستقام في أكرا، غانا</p>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium" data-ar="قادم" data-en="Upcoming">قادم</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2" data-ar="بطولة البحر المتوسط القاهرة 2025" data-en="Mediterranean Championship Cairo 2025">بطولة البحر المتوسط القاهرة 2025</h4>
+                        <p class="text-gray-600 mb-3" data-ar="ستقام في القاهرة، مصر" data-en="Will be held in Cairo, Egypt">ستقام في القاهرة، مصر</p>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium" data-ar="قادم" data-en="Upcoming">قادم</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-ar="عن الاتحادية" data-en="About the Federation">عن الاتحادية</h4>
+                    <p class="text-green-100" data-ar="الاتحادية الجزائرية لرفع الأثقال هي الهيئة الرسمية المسؤولة عن تنظيم وتطوير رياضة رفع الأثقال في الجزائر" data-en="The Algerian Weightlifting Federation is the official body responsible for organizing and developing weightlifting in Algeria">الاتحادية الجزائرية لرفع الأثقال هي الهيئة الرسمية المسؤولة عن تنظيم وتطوير رياضة رفع الأثقال في الجزائر</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showSection('home')" class="text-green-100 hover:text-white transition" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                        <li><a href="#" onclick="showSection('gallery')" class="text-green-100 hover:text-white transition" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a></li>
+                        <li><a href="#" onclick="showSection('contact')" class="text-green-100 hover:text-white transition" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-ar="تابعنا" data-en="Follow Us">تابعنا</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="https://fb.com/algeriafah" target="_blank" class="bg-green-700 hover:bg-green-600 p-3 rounded-full transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-green-700 hover:bg-green-600 p-3 rounded-full transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-green-700 hover:bg-green-600 p-3 rounded-full transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-green-700 hover:bg-green-600 p-3 rounded-full transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-700 mt-8 pt-8 text-center">
+                <p class="text-green-100" data-ar="جميع الحقوق محفوظة © 2024 الاتحادية الجزائرية لرفع الأثقال" data-en="All rights reserved © 2024 Algerian Weightlifting Federation">جميع الحقوق محفوظة © 2024 الاتحادية الجزائرية لرفع الأثقال</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden flex items-center justify-center p-4" onclick="closeImageModal()">
+        <img id="modalImage" src="" alt="Full size" class="max-w-full max-h-full rounded-lg">
+        <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300 transition">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="fixed top-20 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center space-x-3 space-x-reverse">
+            <i class="fas fa-check-circle text-xl"></i>
+            <span id="successText" data-ar="تم الإرسال بنجاح" data-en="Sent successfully">تم الإرسال بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+        
+        // Language switching
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const html = document.documentElement;
+            const body = document.body;
+            
+            if (lang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+                body.classList.add('font-arabic');
+                body.classList.remove('font-english');
+                document.getElementById('ar-btn').classList.add('active-lang');
+                document.getElementById('en-btn').classList.remove('active-lang');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+                body.classList.remove('font-arabic');
+                body.classList.add('font-english');
+                document.getElementById('en-btn').classList.add('active-lang');
+                document.getElementById('ar-btn').classList.remove('active-lang');
+            }
+            
+            // Update all bilingual elements
+            document.querySelectorAll('[data-ar][data-en]').forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+            
+            // Update title and subtitle
+            if (lang === 'ar') {
+                document.getElementById('main-title').textContent = 'الاتحادية الجزائرية لرفع الأثقال';
+                document.getElementById('main-subtitle').textContent = 'Algerian Weightlifting Federation';
+            } else {
+                document.getElementById('main-title').textContent = 'Algerian Weightlifting Federation';
+                document.getElementById('main-subtitle').textContent = 'الاتحادية الجزائرية لرفع الأثقال';
+            }
+        }
+        
+        // Section navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(`${sectionName}-section`).classList.remove('hidden');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-green-700');
+                link.classList.add('text-gray-600');
+            });
+            
+            // Highlight active link
+            event.target.classList.remove('text-gray-600');
+            event.target.classList.add('text-green-700');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Image modal
+        function openImageModal(src) {
+            document.getElementById('modalImage').src = src;
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+        
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+        
+        // Contact form
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('translate-x-full');
+            
+            // Reset form
+            event.target.reset();
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                successMsg.classList.add('translate-x-full');
+            }, 3000);
+        }
+        
+        // Download magazine
+        function downloadMagazine(magId) {
+            // Simulate download
+            const successMsg = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            
+            if (currentLang === 'ar') {
+                successText.textContent = 'جاري التحميل...';
+            } else {
+                successText.textContent = 'Downloading...';
+            }
+            
+            successMsg.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                successMsg.classList.add('translate-x-full');
+            }, 2000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial language
+            switchLanguage('ar');
+        });
+    </script>
+</body>
+</html>
